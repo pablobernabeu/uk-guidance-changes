@@ -255,6 +255,29 @@ test('a shared link has a title with the name of the project and a picture', () 
   assert.deepEqual([picture.readUInt32BE(16), picture.readUInt32BE(20)], [1200, 630]);
 });
 
+test('a page without a change stays out of search engines and out of the site map', () => {
+  const map = read('sitemap.xml');
+  const own = pages().filter((name) => /^page[\\/]/.test(name) && !/[\\/]on[\\/]/.test(name));
+  const hidden = own.filter((name) => read(name).includes('<meta name="robots" content="noindex">'));
+  assert.ok(hidden.length > 0 && hidden.length < own.length, `${hidden.length} of ${own.length}`);
+  for (const name of own) {
+    const address = `${SITE_URL}${name.replaceAll('\\', '/').replace(/index\.html$/, '')}`;
+    const unchanged = read(name).includes('No change of wording has been recorded');
+    assert.equal(hidden.includes(name), unchanged, name);
+    assert.equal(map.includes(`<loc>${address}</loc>`), !unchanged, name);
+  }
+});
+
+test('the data page describes the record as a dataset, with downloads that exist', () => {
+  const [, facts] = /<script type="application\/ld\+json">(.+?)<\/script>/.exec(read('data/'))!;
+  const dataset = JSON.parse(facts!) as { '@type': string; description: string; temporalCoverage: string; distribution: { contentUrl: string }[] };
+  assert.equal(dataset['@type'], 'Dataset');
+  assert.ok(dataset.description.length >= 50 && dataset.description.length <= 5000);
+  assert.match(dataset.temporalCoverage, /^2026-\d\d-\d\d\/2026-12-12$/);
+  assert.equal(dataset.distribution.length, 3);
+  for (const { contentUrl } of dataset.distribution) assert.ok(existsSync(join(dir, contentUrl.slice(SITE_URL.length))), contentUrl);
+});
+
 test('minor edits stay out of the shared feeds and in the feed of their page', () => {
   assert.doesNotMatch(read('feed.xml'), /The form is longer now/);
   assert.match(read('page/example-benefit/feed.xml'), /The form is longer now/);

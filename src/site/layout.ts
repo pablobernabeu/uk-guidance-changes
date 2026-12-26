@@ -1,7 +1,6 @@
 /** The frame around every page: head, masthead, banner and footer. */
 
-import { html, nothing } from './html.ts';
-import type { Html } from './html.ts';
+import { Html, html, nothing } from './html.ts';
 import { longDate } from './dates.ts';
 import { absolute, relative, REPOSITORY, SITE_URL } from './paths.ts';
 
@@ -22,8 +21,10 @@ export interface PageMeta {
   feed?: { address: string; title: string };
   /** The page shows text from GOV.UK, so it carries the attribution. */
   quotes: boolean;
-  /** Old wordings stay out of search engines, where they could pass for current guidance. */
+  /** Old wordings stay out of search engines, where they could pass for current guidance, and so do pages without a change, which have nothing of their own to show. */
   hideFromSearch?: boolean;
+  /** Facts about the page for search engines, in the terms of schema.org. */
+  structured?: Record<string, unknown>;
   /** Served for any address, at any depth, so its links start at the root of the site. */
   anyDepth?: boolean;
 }
@@ -62,6 +63,10 @@ const SOCIAL_IMAGE = {
 
 export type Link = (address: string) => string;
 
+/** Browsers do not run a script of this type, so the security policy allows it. No text in it can close the element. */
+const structuredData = (facts: Record<string, unknown>): Html =>
+  new Html(`<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...facts }).replaceAll('<', '\\u003c')}</script>\n`);
+
 /** Addresses as seen from one page. */
 export const linker = (meta: Pick<PageMeta, 'address' | 'anyDepth'>): Link =>
   meta.anyDepth ? (address) => new URL(address, SITE_URL).pathname : (address) => relative(meta.address, address);
@@ -95,7 +100,7 @@ ${meta.hideFromSearch ? html`<meta name="robots" content="noindex">\n` : nothing
 <link rel="icon" href="${to('assets/icon.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="${to(frame.assets.styles)}">
 ${meta.feed ? html`<link rel="alternate" type="application/atom+xml" href="${to(meta.feed.address)}" title="${meta.feed.title}">\n` : nothing}<script src="${to(frame.assets.script)}" type="module"></script>
-</head>
+${meta.structured ? structuredData(meta.structured) : nothing}</head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <header class="masthead">

@@ -132,7 +132,7 @@ function writeDownloads(out: Output, record: SiteRecord): Download[] {
   return files.map(([address, content]) => ({ address, bytes: out.write('downloads', address, content) }));
 }
 
-/** Old wordings are left out, as they are hidden from search engines. */
+/** Old wordings and pages without a change are left out, as they are hidden from search engines. */
 const siteMap = (addresses: string[]): string =>
   `<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${addresses.map((address) => `<url><loc>${absolute(address)}</loc></url>`).join('\n')}\n</urlset>\n`;
 
@@ -155,9 +155,9 @@ export async function buildSite(dir = DIST_DIR, store = new Store()): Promise<Ou
   const out = new Output(dir);
   const frame: Frame = { lastCheck: record.lastCheck.finished, assets: await writeAssets(out) };
   const listed: string[] = [];
-  const page = (kind: string, address: string, content: string): void => {
+  const page = (kind: string, address: string, content: string, inSearch = true): void => {
     out.write(kind, address, content);
-    listed.push(address);
+    if (inSearch) listed.push(address);
   };
 
   page('other pages', '', homePage(frame, record));
@@ -166,10 +166,10 @@ export async function buildSite(dir = DIST_DIR, store = new Store()): Promise<Ou
   page('other pages', 'week/', weeksPage(frame, record));
   record.weeks.forEach((week, index) => page('other pages', weekAddress(week.monday), weekPage(frame, record, index)));
   page('other pages', 'methods/', methodsPage(frame, record, readSample()));
-  page('other pages', 'data/', dataPage(frame, writeDownloads(out, record)));
+  page('other pages', 'data/', dataPage(frame, record, writeDownloads(out, record)));
   page('other pages', 'about/', aboutPage(frame, record));
   for (const entry of record.pages) {
-    page('pages with changes', entry.address, pagePage(frame, entry));
+    page('pages on record', entry.address, pagePage(frame, entry), entry.changes.length > 0);
     entry.versions.forEach((version, index) => out.write('full wordings', version.address, versionPage(frame, entry, index)));
   }
   writeFeeds(out, record);

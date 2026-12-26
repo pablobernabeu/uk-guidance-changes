@@ -1,9 +1,11 @@
+import { day } from '../dates.ts';
 import { html } from '../html.ts';
 import type { Html } from '../html.ts';
 import { linker, renderPage } from '../layout.ts';
 import type { Frame, PageMeta } from '../layout.ts';
 import { CHANGE_COLUMNS, VERSION_COLUMNS } from '../open-data.ts';
-import { REPOSITORY } from '../paths.ts';
+import { absolute, REPOSITORY } from '../paths.ts';
+import type { SiteRecord } from '../record.ts';
 
 export interface Download {
   address: string;
@@ -18,13 +20,31 @@ const dictionary = (columns: Record<string, string>): Html => html`<div class="s
 ${Object.entries(columns).map(([name, meaning]) => html`<tr><th scope="row"><code>${name}</code></th><td>${meaning}</td></tr>\n`)}</tbody>
 </table></div>`;
 
-export function dataPage(frame: Frame, downloads: Download[]): string {
+/** Lets search engines for datasets list the record. The first licence covers the additions and the second the wording. */
+const dataset = (frame: Frame, record: SiteRecord, downloads: Download[]): Record<string, unknown> => ({
+  '@type': 'Dataset',
+  name: 'UK Guidance Changes: dated wordings of GOV.UK guidance pages',
+  description: `An unofficial, independent record of the wording of ${record.pages.length} GOV.UK guidance pages, with the text before and after each change, the dates between which it was made and GOV.UK’s own date of the last major update.`,
+  url: absolute('data/'),
+  creator: { '@type': 'Person', name: 'Pablo Bernabeu', url: 'https://pablobernabeu.github.io' },
+  license: ['https://creativecommons.org/licenses/by/4.0/', 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/'],
+  isAccessibleForFree: true,
+  spatialCoverage: 'United Kingdom',
+  temporalCoverage: `${day(record.pages.map(({ state }) => state.firstSeen).sort()[0]!)}/${day(frame.lastCheck)}`,
+  dateModified: frame.lastCheck,
+  distribution: downloads
+    .filter(({ address }) => /(?:changes|versions)\.(?:csv|json)$/.test(address))
+    .map(({ address }) => ({ '@type': 'DataDownload', encodingFormat: address.endsWith('.csv') ? 'text/csv' : 'application/json', contentUrl: absolute(address) })),
+});
+
+export function dataPage(frame: Frame, record: SiteRecord, downloads: Download[]): string {
   const meta: PageMeta = {
     address: 'data/',
     title: 'Data',
     description: 'Every recorded change and wording as open data, in CSV and JSON, with a data dictionary.',
     section: 'data',
     quotes: true,
+    structured: dataset(frame, record, downloads),
   };
   const to = linker(meta);
   const link = (address: string, text: string): Html => {

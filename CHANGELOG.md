@@ -9,6 +9,7 @@ All notable changes to UK Guidance Changes are recorded in this file. The format
 ### Changed
 
 - The project is now called UK Guidance Changes, so that its name describes it. It was called What It Said before. The repository and the site have new addresses, and the old ones lead to them. The feeds have new addresses too, so readers of feeds need to subscribe again.
+- The titles of the pages say that they hold changes of wording, and the data page describes the record as a dataset for search engines. Pages on which no change has been found stay out of search engines until one is.
 - Headings and links name their subject in plain words, and the picture for shared links is drawn again.
 - The pages and documents no longer say that a person will check the labels, the list of pages or the changes that are held back, since no such check is planned. They say instead that no person has checked them.
 - The site and the documents say that the daily check runs once a day. They used to say that it runs in the morning, but GitHub starts it between late morning and early afternoon.

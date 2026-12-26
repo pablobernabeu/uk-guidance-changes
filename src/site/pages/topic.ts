@@ -20,7 +20,7 @@ export function topicPage(frame: Frame, record: SiteRecord, topic: Topic): strin
   const [daily, archived] = [latest(own(record.daily), LATEST), latest(own(record.archived), LATEST)];
   const meta: PageMeta = {
     address,
-    title: topic.name,
+    title: `${topic.name}: wording changes on GOV.UK`,
     description: `Recorded wording changes on ${pages.length} GOV.UK pages about ${topic.name.toLowerCase()}, with the text before and after.`,
     section: 'pages',
     feed: { address: `${address}feed.xml`, title: `UK Guidance Changes: ${topic.name}` },

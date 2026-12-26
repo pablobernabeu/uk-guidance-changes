@@ -21,7 +21,7 @@ const CARD = `
   .standing { font-size: 22px; }
   main { padding-block: 0; }
   .opening { margin-top: 56px !important; }
-  .opening h1 { font-size: 54px; white-space: nowrap; }
+  .opening h1 { font-size: 52px; white-space: nowrap; }
   main > section { margin-top: 0; }
   .ledger { margin-top: 68px; }
   .day { --margin: 300px; --gutter: 56px; }

@@ -146,11 +146,12 @@ export function pagePage(frame: Frame, page: PageEntry): string {
   const { state, title, topic, versions, changes } = page;
   const meta: PageMeta = {
     address: page.address,
-    title,
+    title: `${title}: GOV.UK wording changes by date`,
     description: `Recorded wordings and changes of gov.uk${state.path}, from ${longDate(state.firstSeen)} on. Unofficial and independent.`,
     section: 'pages',
     feed: { address: `${page.address}feed.xml`, title: `UK Guidance Changes: ${title}` },
     quotes: true,
+    hideFromSearch: changes.length === 0,
   };
   const to = linker(meta);
   const wordings = wordingsOf(page);
