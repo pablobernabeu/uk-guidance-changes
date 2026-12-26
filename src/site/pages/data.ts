@@ -49,7 +49,7 @@ ${dictionary(CHANGE_COLUMNS)}
 ${dictionary(VERSION_COLUMNS)}
 <h2 id="licence">Licence</h2>
 <p>Most of the wording is Crown copyright and is reused under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Some content on GOV.UK may belong to others, and that licence does not cover it.</p>
-<p>The dates, labels and summaries that the record adds are by Pablo Bernabeu, under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 licence</a>. If you publish something based on the data, please name What It Said and keep the attribution to GOV.UK. The program behind the record is free software under the MIT licence.</p>
+<p>The dates, labels and summaries that the record adds are by Pablo Bernabeu, under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 licence</a>. If you publish something based on the data, please name UK Guidance Changes and keep the attribution to GOV.UK. The program behind the record is free software under the MIT licence.</p>
 </div>`;
   return renderPage(frame, meta, main);
 }

@@ -22,7 +22,7 @@ export function answerFor(spans: Span[], date: string, missed: string[] = []): P
       return [`This page was last read ${atOn(found.last.at)}. `, wording(found.last, 'The wording at that time'), ' is the latest on record. ', { text: 'The live page', place: 'live' }, ' shows what it says now.'];
 
     case 'settled':
-      return [{ text: `What it said on ${when}`, span: found.span }, '. The check of that day found this wording, and so did the checks before and after it.'];
+      return [{ text: `The wording on ${when}`, span: found.span }, '. The check of that day found this wording, and so did the checks before and after it.'];
 
     case 'read': {
       const { sightings, earlier, later, unread } = found;

@@ -5,13 +5,13 @@
  * tab, so that nothing the site stores outlasts the visit.
  */
 (() => {
-  const KEY = 'what-it-said-theme';
+  const KEY = 'uk-guidance-changes-theme';
   const root = document.documentElement;
   const system = matchMedia('(prefers-color-scheme: dark)');
-  // Versions up to 0.2.0 kept the choice in local storage, where it outlasted
-  // the visit. It is removed unread, so that an earlier choice no longer applies.
+  // Versions up to 0.2.0, under the earlier name of the project, kept the choice
+  // in local storage, where it outlasted the visit. It is removed unread, so that an earlier choice no longer applies.
   try {
-    localStorage.removeItem(KEY);
+    localStorage.removeItem('what-it-said-theme');
   } catch {
     // Where storage is blocked, the page can neither read nor clear it.
   }

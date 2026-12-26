@@ -105,7 +105,7 @@ function simulatedCrawl() {
 }
 
 test('pages are found in the index by reading only small pieces of it, once', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'what-it-said-'));
+  const dir = mkdtempSync(join(tmpdir(), 'uk-guidance-changes-'));
   const { asked, answer } = simulatedCrawl();
   const source = new CommonCrawl(dir, new SlowReader(inFuture(), quick(answer)));
   await source.search('CC-MAIN-2026-04', new Set(['/pension-credit', '/vat-rates']));

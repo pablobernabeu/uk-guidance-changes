@@ -1,6 +1,6 @@
-# What It Said: design
+# UK Guidance Changes: design
 
-What It Said keeps a dated public record of the wording of 330 GOV.UK guidance pages. Each morning it reads every page, compares it with the wording it last recorded, and stores what changed. A static site shows each change with the words before and after, and the full text of every recorded wording under an address of its own. The project is independent of the government.
+UK Guidance Changes keeps a dated public record of the wording of 330 GOV.UK guidance pages. Once a day it reads every page, compares it with the wording it last recorded, and stores what changed. A static site shows each change with the words before and after, and the full text of every recorded wording under an address of its own. The project is independent of the government.
 
 ## Readers
 
@@ -18,15 +18,15 @@ Five rules govern what the site says and what it covers.
 2. The site is unofficial, says so on every page, uses no crest and does not imitate GOV.UK's design.
 3. It is a record and not certified evidence. Each page links to the live page and to the UK Government Web Archive, the official archive that The National Archives keeps.
 4. Pages that mainly name individuals are out of scope.
-5. Labels are given by rules. The methods page and `docs/LABELS.md` report how far the rules agree with a random sample of changed passages that a language model labelled, and say that no person has checked that sample yet.
+5. Labels are given by rules. The methods page and `docs/LABELS.md` report how far the rules agree with a random sample of changed passages that a language model labelled, and say that no person has checked that sample.
 
 ## Scope
 
-The 330 pages fall into eight topics: benefits, visas and settlement, pay and employment rights, tax and self-employment, housing and renting, students and childcare, health and care costs, and courts, debt and records. The list is in `config/pages.json`, and every path in it was checked against GOV.UK. It was drawn up on 16 December 2026 by Claude Opus 5.5 (`claude-opus-5-5`, effort 'xhigh') from written criteria: pages that people act on when they pay, claim, apply or appeal, starting from GOV.UK's browse pages and main guides, with a few important detailed guides and HTML publications, and without pages that name individuals. No person has reviewed it yet.
+The 330 pages fall into eight topics: benefits, visas and settlement, pay and employment rights, tax and self-employment, housing and renting, students and childcare, health and care costs, and courts, debt and records. The list is in `config/pages.json`, and every path in it was checked against GOV.UK. It was drawn up on 16 December 2026 by Claude Opus 5.5 (`claude-opus-5-5`, effort 'xhigh') from written criteria: pages that people act on when they pay, claim, apply or appeal, starting from GOV.UK's browse pages and main guides, with a few important detailed guides and HTML publications, and without pages that name individuals. No person has reviewed it.
 
 ## The daily capture
 
-A scheduled GitHub Action, `.github/workflows/capture.yml`, starts at 05:23 UTC each day. GitHub may start scheduled runs late, so the time of every reading is stored.
+A scheduled GitHub Action, `.github/workflows/capture.yml`, is set for 05:23 UTC each day. GitHub starts scheduled runs late, and has so far started this one between late morning and early afternoon, so the time of every reading is stored.
 
 The capture reads each page from the GOV.UK Content API, `https://www.gov.uk/api/content/<path>`, under the Open Government Licence v3.0. It needs no key. Requests start at least 350 milliseconds apart, so there are fewer than three a second, and the user agent names the project and no person. A page that fails is asked again after 2 and 8 seconds. After five failures the source is taken to be unwell, and the remaining pages get one attempt each. Pages that failed or seemed to be gone are read again at the end of the run. Any that still fail are tried twice more, after pauses of 2 and 5 minutes. Reading stops after 20 minutes, so that everything read can still be stored and pushed before GitHub stops the job at 40 minutes.
 
@@ -46,7 +46,7 @@ The site workflow, `.github/workflows/site.yml`, opens 'The site could not be bu
 
 Editors change a few pages a day. One run may find changes of wording on more pages than ten or a tenth of the record, whichever is more, or the same passage changed on more than ten pages. A new template or a fault at the source is then as likely as editing. All wording changes of that run are therefore marked `held`. They stay in the record, but the site, the feeds and the downloads leave them out, and the home page says that changes are waiting.
 
-A person decides about them. `npm run release-held -- <date>` publishes the held changes of that day's run, and `npm run discard-held -- <date> [<path> ...]` drops them, for all pages or for those named. Either way the wordings stay in the record. The ids of dropped changes are listed under `discarded` in `data/index.json`, and a rebuild keeps every decision. The page of such a wording says that a fault or a new template made the difference.
+They then wait for a decision. `npm run release-held -- <date>` publishes the held changes of that day's run, and `npm run discard-held -- <date> [<path> ...]` drops them, for all pages or for those named. Either way the wordings stay in the record. The ids of dropped changes are listed under `discarded` in `data/index.json`, and a rebuild keeps every decision. The page of such a wording says that a fault or a new template made the difference.
 
 ## The back-fill from Common Crawl
 
@@ -54,7 +54,7 @@ The daily checks began on 16 December 2026. Earlier wordings come from copies th
 
 The back-fill has clear limits. It found copies of 121 of the 330 pages, 485 versions in all. Of the 406 changes on record on 17 December 2026, 405 come from the copies. In 364 of them, the new wording comes from a later copy, and in 41 from the first daily reading. Such a change is dated as an interval between two readings. The record cannot say on which day the words changed, whether in one edit or several, or whether another wording stood there in between. The median interval is 29 days, 23 intervals are longer than 90 days, and three are longer than 180 days, the longest 280 days. These changes are marked with their source on the site, have a feed of their own, and are never mixed with daily changes.
 
-Two random samples of 40 back-filled changes were judged against their source pages by a language model, Claude Opus 5.5 (`claude-opus-5-5`), on 16 December 2026. The first found 4 changes that GOV.UK had not published, all of them errors of comparison that were then corrected. The second found none. `test/fixtures/backfill-review.json` holds the method and the judgements, which no person has checked yet.
+Two random samples of 40 back-filled changes were judged against their source pages by a language model, Claude Opus 5.5 (`claude-opus-5-5`), on 16 December 2026. The first found 4 changes that GOV.UK had not published, all of them errors of comparison that were then corrected. The second found none. `test/fixtures/backfill-review.json` holds the method and the judgements, which no person has checked.
 
 ## GOV.UK's major and minor updates
 

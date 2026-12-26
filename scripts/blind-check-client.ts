@@ -13,7 +13,7 @@ import type { ChangeLabel, TextBlockKind } from '../src/types.ts';
 /** The order of the label buttons and of the keys 1 to 8, as on the methods page. */
 export const LABEL_ORDER: ChangeLabel[] = ['amount', 'date', 'obligation', 'condition', 'negation', 'contact', 'link', 'wording'];
 
-export const FORMAT = 'what-it-said-blind-check';
+export const FORMAT = 'uk-guidance-changes-blind-check';
 
 /** Words of one wording, marked where they were removed (before) or added (after). */
 export interface Piece {

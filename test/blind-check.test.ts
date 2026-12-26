@@ -158,7 +158,7 @@ const person: [important: boolean, labels: ChangeLabel[]][] = [
 ];
 
 const answers = (count = 10): AnswerFile => ({
-  format: 'what-it-said-blind-check',
+  format: 'uk-guidance-changes-blind-check',
   version: 1,
   sample: sampleFingerprint(small),
   order: 1,
@@ -209,7 +209,7 @@ test('the answers are scored against the rules and the model reader as in docs/L
 
 test('answers that copy the model reader give the figures of docs/LABELS.md against the rules', () => {
   const copied: AnswerFile = {
-    format: 'what-it-said-blind-check',
+    format: 'uk-guidance-changes-blind-check',
     version: 1,
     sample: sampleFingerprint(sample),
     order: 1,
@@ -235,7 +235,7 @@ test('answers that copy the model reader give the figures of docs/LABELS.md agai
 });
 
 test('the scorer prints the figures, lists the disagreements and writes them down', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'what-it-said-blind-'));
+  const dir = mkdtempSync(join(tmpdir(), 'uk-guidance-changes-blind-'));
   try {
     writeFileSync(join(dir, 'sample.json'), JSON.stringify(small));
     writeFileSync(join(dir, 'answers.json'), JSON.stringify(answers()));

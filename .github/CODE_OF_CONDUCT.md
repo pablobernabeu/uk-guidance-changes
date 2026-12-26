@@ -3,7 +3,7 @@
 ## Our pledge
 
 We as members, contributors and maintainers pledge to make participation in the
-What It Said project a welcoming and harassment-free experience for everyone,
+UK Guidance Changes project a welcoming and harassment-free experience for everyone,
 regardless of age, body size, visible or invisible disability, ethnicity, sex
 characteristics, gender identity and expression, level of experience, education,
 socio-economic status, nationality, personal appearance, race, religion or
@@ -22,7 +22,7 @@ inappropriate in a professional setting.
 ## Enforcement
 
 Instances of unacceptable behaviour may be reported in private to the maintainer,
-through <https://github.com/pablobernabeu/what-it-said/security/advisories/new>. All complaints will be reviewed and investigated promptly
+through <https://github.com/pablobernabeu/uk-guidance-changes/security/advisories/new>. All complaints will be reviewed and investigated promptly
 and fairly, and the maintainer is obligated to respect the privacy and security
 of the reporter of any incident.
 

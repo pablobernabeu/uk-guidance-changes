@@ -106,7 +106,7 @@ async function writeAssets(out: Output): Promise<Frame['assets']> {
 function writeFeeds(out: Output, record: SiteRecord): void {
   const updated = record.lastCheck.finished;
   const feed = (address: string, title: string, subtitle: string, page: string, entries: SiteRecord['changes']): void => {
-    out.write('feeds', address, renderFeed({ address, title: `What It Said: ${title}`, subtitle, page, entries, updated }));
+    out.write('feeds', address, renderFeed({ address, title: `UK Guidance Changes: ${title}`, subtitle, page, entries, updated }));
   };
   const daily = record.daily.filter((entry) => entry.shown);
   const news = 'Changes of wording found by the daily checks of an unofficial, independent record of GOV.UK guidance';

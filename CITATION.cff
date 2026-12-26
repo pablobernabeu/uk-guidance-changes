@@ -1,19 +1,19 @@
 # GitHub turns this file into a 'Cite this repository' button, and reference
 # managers can import it.
 cff-version: 1.2.0
-message: "If you use What It Said, please cite it as below."
-title: "What It Said"
+message: "If you use UK Guidance Changes, please cite it as below."
+title: "UK Guidance Changes"
 abstract: "An unofficial, independent and dated record of the wording of a fixed set of GOV.UK guidance pages, with what was removed and added in each change."
 type: software
 authors:
   - family-names: Bernabeu
     given-names: Pablo
     orcid: "https://orcid.org/0000-0003-1083-2460"
-version: "0.2.1"
-date-released: "2026-12-21"
+version: "0.3.0"
+date-released: "2026-12-26"
 license: MIT
-repository-code: "https://github.com/pablobernabeu/what-it-said"
-url: "https://pablobernabeu.github.io/what-it-said/"
+repository-code: "https://github.com/pablobernabeu/uk-guidance-changes"
+url: "https://pablobernabeu.github.io/uk-guidance-changes/"
 keywords:
   - GOV.UK
   - public guidance

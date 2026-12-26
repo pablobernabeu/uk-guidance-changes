@@ -41,7 +41,7 @@ test('on the day on which a new wording is found, the old one may have stood the
 
 test('a day between checks that found one wording is settled, unless its own check is missing', () => {
   assert.deepEqual(ask('2026-03-20'), { kind: 'settled', span: 3 });
-  assert.match(say('2026-03-20'), /^\[What it said on 20 March 2026\]\. The check of that day found this wording/);
+  assert.match(say('2026-03-20'), /^\[The wording on 20 March 2026\]\. The check of that day found this wording/);
   assert.equal(ask('2026-03-20', ['2026-03-20']).kind, 'between');
 });
 

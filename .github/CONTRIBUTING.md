@@ -1,13 +1,13 @@
-# Contributing to What It Said
+# Contributing to UK Guidance Changes
 
 Thank you for considering a contribution.
 
 ## Reporting a mistake in the record, or proposing a page
 
-Please open an issue at <https://github.com/pablobernabeu/what-it-said/issues>
+Please open an issue at <https://github.com/pablobernabeu/uk-guidance-changes/issues>
 with the address of the entry and what is wrong with it. Issues are public, so
-please leave out anything about your own case. Mistakes are corrected by hand,
-and each correction is a dated change in the history of the repository.
+please leave out anything about your own case. Each correction is a dated change
+in the history of the repository.
 
 To propose a page, give its address on GOV.UK and say who relies on its wording.
 Pages that mainly name individuals are out of scope. The list is in
@@ -15,7 +15,7 @@ Pages that mainly name individuals are out of scope. The list is in
 
 ## Setting up
 
-What It Said needs Node 22.18 or later, which runs TypeScript directly.
+UK Guidance Changes needs Node 22.18 or later, which runs TypeScript directly.
 
 ```bash
 npm ci

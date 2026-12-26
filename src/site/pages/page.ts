@@ -60,7 +60,7 @@ ${renderPassage(group, entry)}</div>
 function wordingLinks(from: VersionEntry, until: VersionEntry, { after, before }: StoredChange, to: Link): Html {
   const sameDay = day(after) === day(before);
   const link = (entry: VersionEntry, moment: string): Html =>
-    html`<a href="${to(entry.address)}">What it said on ${longDate(moment)}${sameDay ? ` at ${clock(moment)}` : ''}</a>`;
+    html`<a href="${to(entry.address)}">Wording on ${longDate(moment)}${sameDay ? ` at ${clock(moment)}` : ''}</a>`;
   return html`<p class="then"><span>${link(from, after)}</span> <span>${link(until, before)}</span></p>`;
 }
 
@@ -149,7 +149,7 @@ export function pagePage(frame: Frame, page: PageEntry): string {
     title,
     description: `Recorded wordings and changes of gov.uk${state.path}, from ${longDate(state.firstSeen)} on. Unofficial and independent.`,
     section: 'pages',
-    feed: { address: `${page.address}feed.xml`, title: `What It Said: ${title}` },
+    feed: { address: `${page.address}feed.xml`, title: `UK Guidance Changes: ${title}` },
     quotes: true,
   };
   const to = linker(meta);
@@ -178,7 +178,7 @@ ${coverageStrip(wordings, frame.lastCheck)}
     : html`${capital(countInWords(wordings.length, 'wording'))} are on record, <a href="#wordings">listed with their dates</a>.`}</p>
 </section>
 <section aria-labelledby="changes">
-<h2 id="changes">What changed</h2>
+<h2 id="changes">Changes</h2>
 ${changes.length > 0
     ? html`<p class="section-note">${dateExplanation(to)}</p>
 <div class="ledger full">

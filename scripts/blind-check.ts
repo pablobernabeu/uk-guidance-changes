@@ -220,20 +220,20 @@ export async function blindPage(sample: LabelSample, { fonts = true }: { fonts?:
   const total = items.length;
   const body = html`
 <header>
-<p class="wordmark">What It Said</p>
+<p class="wordmark">UK Guidance Changes</p>
 <p class="standing">Blind check of the label sample. Private: for the person who checks, not for publication.</p>
 </header>
 <main>
 <section id="intro" aria-labelledby="intro-title">
 <h1 id="intro-title" tabindex="-1">Read ${total} passages blind</h1>
-<p>Each of the ${total} passages below changed on a GOV.UK page. You see them one at a time, in an order that is the same for everybody, with the wording before and after. Nothing on this page says what the rules of What It Said or the language model that read the sample made of any passage. Please answer from the passage alone, and do not look at the sample file, the methods page, <code>docs/LABELS.md</code> or the site's own pages for these GOV.UK pages until you have finished, since the site shows the labels of every change.</p>
+<p>Each of the ${total} passages below changed on a GOV.UK page. You see them one at a time, in an order that is the same for everybody, with the wording before and after. Nothing on this page says what the rules of UK Guidance Changes or the language model that read the sample made of any passage. Please answer from the passage alone, and do not look at the sample file, the methods page, <code>docs/LABELS.md</code> or the site's own pages for these GOV.UK pages until you have finished, since the site shows the labels of every change.</p>
 <h2>The question</h2>
 <p>For each passage, answer the question that the model reader answered:</p>
 <p class="question">${QUESTION}</p>
 <h2>The labels</h2>
 <p>If you also give labels, choose every one that fits the change, and at least one. These are the eight labels and their meanings on the methods page:</p>
 ${meanings()}
-<h2>What each passage shows</h2>
+<h2>Contents of each passage</h2>
 <p>The page path, whether the passage was added, removed, edited or moved, and what kind of passage it is. Then the headings above it, the sentence that introduces it if it is a list item, and where it stood before if its place changed. Removed words are struck through and added words underlined. Where the links changed, their addresses are listed.</p>
 <h2>Keys</h2>
 <dl class="meanings">
@@ -246,7 +246,7 @@ ${meanings()}
 </dl>
 <p>Every key has a button too, which <kbd>Tab</kbd> reaches.</p>
 <fieldset>
-<legend>How you will answer</legend>
+<legend>Way of answering</legend>
 <label><input type="radio" name="mode" value="question" checked> The question only (about half an hour)</label>
 <label><input type="radio" name="mode" value="labels"> The question and the labels (about an hour)</label>
 </fieldset>
@@ -321,7 +321,7 @@ ${meanings()}
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Blind check of the label sample · What It Said</title>
+<title>Blind check of the label sample · UK Guidance Changes</title>
 <style>
 /* Spectral, Inter and JetBrains Mono are under the SIL Open Font License 1.1, as site/fonts says. */
 ${fonts ? fontFaces() : ''}

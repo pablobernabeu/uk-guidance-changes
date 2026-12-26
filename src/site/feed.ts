@@ -38,7 +38,7 @@ function content(entry: ChangeEntry): Html {
   return html`<p>${whenPlain(entry)}</p>
 ${returnLine(entry, absolute)}${isShort ? passages : renderLeads(entry, entry.account, link)}
 ${dateLine(entry)}
-<p>From What It Said, an unofficial record. ${ATTRIBUTION}</p>`;
+<p>From UK Guidance Changes, an unofficial record. ${ATTRIBUTION}</p>`;
 }
 
 /** The date of an archived change stands first in its title, since the change may be a year old when it is found. */
@@ -70,7 +70,7 @@ export function renderFeed({ address, title, subtitle, page, entries, updated }:
 <link rel="self" type="application/atom+xml" href="${escape(absolute(address))}"/>
 <link rel="alternate" type="text/html" href="${escape(absolute(page))}"/>
 <updated>${newest}</updated>
-<author><name>What It Said</name></author>
+<author><name>UK Guidance Changes</name></author>
 <rights>${escape(`${ATTRIBUTION} ${OWN_LAYER}`)}</rights>
 ${items.join('')}</feed>
 `;

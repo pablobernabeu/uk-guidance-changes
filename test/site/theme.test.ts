@@ -8,7 +8,9 @@ import { runInNewContext } from 'node:vm';
 import { PROJECT_DIR } from '../../src/store.ts';
 
 const SCRIPT = readFileSync(join(PROJECT_DIR, 'site', 'theme.js'), 'utf8');
-const KEY = 'what-it-said-theme';
+const KEY = 'uk-guidance-changes-theme';
+/** The key of versions up to 0.2.0, when the project had another name. */
+const EARLIER_KEY = 'what-it-said-theme';
 
 interface Visit {
   dark?: boolean;
@@ -59,7 +61,7 @@ test('a theme chosen in the tab outranks the system', () => {
 
 test('a theme that version 0.2.0 kept on the device is removed and no longer applies', () => {
   // The sister sites on pablobernabeu.github.io share this storage, so their keys must be left alone.
-  const { theme, local, session } = visit({ dark: false, local: new Map([[KEY, 'dark'], ['kept-by-a-sister-site', 'dark']]) });
+  const { theme, local, session } = visit({ dark: false, local: new Map([[EARLIER_KEY, 'dark'], ['kept-by-a-sister-site', 'dark']]) });
   assert.equal(theme, 'light');
   assert.deepEqual([...local.keys()], ['kept-by-a-sister-site']);
   assert.equal(session.size, 0);

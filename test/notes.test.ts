@@ -29,7 +29,7 @@ let dir: string;
 let store: Store;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'what-it-said-'));
+  dir = mkdtempSync(join(tmpdir(), 'uk-guidance-changes-'));
   store = new Store(dir);
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));

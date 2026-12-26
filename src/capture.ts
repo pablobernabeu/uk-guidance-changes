@@ -50,7 +50,7 @@ const FAILING_DAYS = 3;
  * Editors change a few pages a day. Where more than this share changes at once,
  * or where the same passage changes on more than `SAME_PASSAGE_PAGES` pages, a
  * new template or a fault at the source is as likely, and feeds cannot be
- * recalled. Such changes are held back until a person has looked at them.
+ * recalled. Such changes are held back until they have been checked.
  */
 const MASS_CHANGE = 0.1;
 const SAME_PASSAGE_PAGES = 10;
@@ -65,7 +65,7 @@ export interface CaptureSummary {
   ok: boolean;
   /** One line for the log and the commit. */
   message: string;
-  /** Everything that a person should look at, as Markdown for an issue. Empty when there is nothing. */
+  /** Everything that needs a look, as Markdown for an issue. Empty when there is nothing. */
   report: string;
   pages: number;
   checked: number;
@@ -290,7 +290,7 @@ interface Entry {
 }
 
 /**
- * Whether so many pages changed at once that a person should look before
+ * Whether so many pages changed at once that somebody should look before
  * anything is published. In a short list of pages a tenth is a handful, and a
  * handful of changes on one day is ordinary.
  */
@@ -340,7 +340,7 @@ function listOf(lines: string[]): string[] {
 const day = (moment: string): string => moment.slice(0, 10);
 
 /**
- * Everything that waits for a person: what this run met, and what earlier runs
+ * Everything that waits for a decision: what this run met, and what earlier runs
  * left open. Lines about the same matter read the same every day, so that the
  * issue is only touched when there is news.
  */

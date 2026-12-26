@@ -72,7 +72,7 @@ function writePage(store: Store, path: string, topic: TopicId, name: string, wor
  * manual with a change that is held back.
  */
 export function exampleStore(): Store {
-  const store = new Store(mkdtempSync(join(tmpdir(), 'what-it-said-')));
+  const store = new Store(mkdtempSync(join(tmpdir(), 'uk-guidance-changes-')));
   const rates = (amount: string): TextBlock[] => [title('Rates'), row('', 'Weekly rate'), row('Standard', amount), paragraph('You must tell us within 28 days.')];
   const states = [
     writePage(store, '/example-benefit', 'benefits', 'Example Benefit', [

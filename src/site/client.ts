@@ -12,7 +12,7 @@ import { search } from './find-page.ts';
 import type { Result, SearchIndex } from './find-page.ts';
 
 const DAY = 86_400_000;
-/** The record is checked every morning, so three days without a check are no accident. */
+/** The record is checked every day, so three days without a check are no accident. */
 const STALE_AFTER_DAYS = 3;
 const MOST_RESULTS = 12;
 
@@ -45,7 +45,7 @@ function startThemeSwitch(): void {
   button.addEventListener('click', () => {
     root.dataset['theme'] = isDark() ? 'light' : 'dark';
     try {
-      sessionStorage.setItem('what-it-said-theme', root.dataset['theme']);
+      sessionStorage.setItem('uk-guidance-changes-theme', root.dataset['theme']);
     } catch {
       // Where storage is blocked, the choice holds for this page.
     }

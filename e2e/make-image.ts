@@ -12,7 +12,7 @@ import { DIST_DIR } from '../src/build.ts';
 import { startServer } from '../src/serve.ts';
 import { PROJECT_DIR } from '../src/store.ts';
 
-/** The name, the question and one entry, in the proportions of a link preview. */
+/** The name, the heading and one entry, in the proportions of a link preview. */
 const CARD = `
   nav, .theme-switch, .skip, .opening-text, .opening-search, .reading, .index, .section-head, .section-note, .more, .others, .standing-date, .topic, footer { display: none !important; }
   .masthead, main { max-width: none; padding-inline: 72px; }
@@ -21,7 +21,7 @@ const CARD = `
   .standing { font-size: 22px; }
   main { padding-block: 0; }
   .opening { margin-top: 56px !important; }
-  .opening h1 { font-size: 62px; white-space: nowrap; }
+  .opening h1 { font-size: 54px; white-space: nowrap; }
   main > section { margin-top: 0; }
   .ledger { margin-top: 68px; }
   .day { --margin: 300px; --gutter: 56px; }

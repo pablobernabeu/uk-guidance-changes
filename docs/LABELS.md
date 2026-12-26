@@ -22,7 +22,7 @@ A passage with none of these facts gets the label 'link' if an address changed, 
 
 ## The check against a reading
 
-The labels against which the rules were checked were not given by a person. A language model, Claude Opus 5.5 (`claude-opus-5-5`, made by Anthropic, at effort 'xhigh'), read three random samples of real changes and labelled each passage. Each time it wrote its labels down before it was shown what the rules said. The same model had also written the rules, so it may share their blind spots. No person has checked these labels yet. Until somebody has, the figures say how far the rules agree with one careful reading, and not how often they are right.
+The labels against which the rules were checked were not given by a person. A language model, Claude Opus 5.5 (`claude-opus-5-5`, made by Anthropic, at effort 'xhigh'), read three random samples of real changes and labelled each passage. Each time it wrote its labels down before it was shown what the rules said. The same model had also written the rules, so it may share their blind spots. No person has checked these labels. The figures therefore say how far the rules agree with one careful reading, and not how often they are right.
 
 For each passage the reader also answered one question: does it alter what somebody must do, pay or receive, or by when?
 

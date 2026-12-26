@@ -87,10 +87,10 @@ test('a chosen theme lasts through a reload of its tab and is kept in that tab a
   await page.goto('./');
   await page.getByRole('button', { name: 'Dark theme' }).click();
   const kept = (): Promise<{ local: string[]; session: string[] }> => page.evaluate(() => ({ local: Object.keys(localStorage), session: Object.keys(sessionStorage) }));
-  expect(await kept()).toEqual({ local: [], session: ['what-it-said-theme'] });
+  expect(await kept()).toEqual({ local: [], session: ['uk-guidance-changes-theme'] });
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  expect(await kept()).toEqual({ local: [], session: ['what-it-said-theme'] });
+  expect(await kept()).toEqual({ local: [], session: ['uk-guidance-changes-theme'] });
   // Each tab has its own session storage, so a new tab follows the system again.
   const other = await context.newPage();
   await other.emulateMedia({ colorScheme: 'light' });

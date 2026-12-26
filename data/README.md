@@ -14,4 +14,4 @@ The dates, labels and summaries that the record adds are by Pablo Bernabeu, unde
 
 `<page>` is the address on GOV.UK with `/` written as `__`, and long names are shortened. The fields are described in `src/types.ts`. The files are written by the capture, so please report a mistake and do not edit them.
 
-When a daily check finds changes on more than a tenth of the pages, or the same passage changed on more than ten pages, its changes are marked `held` and kept off the site until somebody has looked at them. `npm run release-held -- <date>` publishes them, and `npm run discard-held -- <date>` drops them. The wordings stay in the record either way, and the ids of dropped changes are listed under `discarded` in `index.json`.
+When a daily check finds changes on more than a tenth of the pages, or the same passage changed on more than ten pages, its changes are marked `held` and kept off the site until they have been checked. `npm run release-held -- <date>` publishes them, and `npm run discard-held -- <date>` drops them. The wordings stay in the record either way, and the ids of dropped changes are listed under `discarded` in `index.json`.

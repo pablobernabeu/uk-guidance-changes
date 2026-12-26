@@ -6,7 +6,7 @@ const DAY = 86_400_000;
 
 test('the home page says that it is unofficial and leads to a change', async ({ page }) => {
   await page.goto('./');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What did the guidance say on the day?');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Changes in the wording of GOV.UK guidance');
   await expect(page.locator('main')).toContainText('unofficial and independent record');
   await expect(page.locator('.last-check')).toContainText(/Last check: \d+ \w+ \d{4} at \d\d:\d\d, with \d+ of \d+ pages read/);
   const entry = page.locator('.entry:not(.minor)').first();
@@ -77,7 +77,7 @@ test('a page shows what was removed and added, with its source and dates', async
   await expect(row.locator('del').first()).toHaveText('£73.90');
   await expect(row.locator('ins').first()).toHaveText('£76.70');
   await expect(row.locator('del').first()).toHaveCSS('text-decoration-line', 'line-through');
-  await change.getByRole('link', { name: /^What it said on/ }).first().click();
+  await change.getByRole('link', { name: /^Wording on/ }).first().click();
   await expect(page.locator('main')).toContainText('£73.90');
 });
 

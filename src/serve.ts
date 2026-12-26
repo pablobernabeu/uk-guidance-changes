@@ -69,5 +69,5 @@ if (import.meta.main) {
   const { values } = parseArgs({ options: { port: { type: 'string', default: '4180' }, dir: { type: 'string', default: DIST_DIR } } });
   if (!existsSync(values.dir)) throw new Error('There is no site to serve yet. Run `npm run build` first.');
   const { url } = await startServer(Number(values.port), resolve(values.dir));
-  console.log(`What It Said is at ${url}`);
+  console.log(`UK Guidance Changes is at ${url}`);
 }

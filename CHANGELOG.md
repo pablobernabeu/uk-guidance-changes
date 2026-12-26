@@ -1,8 +1,17 @@
 # Changelog
 
-All notable changes to What It Said are recorded in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+All notable changes to UK Guidance Changes are recorded in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.3.0] - 2026-12-26
+
+### Changed
+
+- The project is now called UK Guidance Changes, so that its name describes it. It was called What It Said before. The repository and the site have new addresses, and the old ones lead to them. The feeds have new addresses too, so readers of feeds need to subscribe again.
+- Headings and links name their subject in plain words, and the picture for shared links is drawn again.
+- The pages and documents no longer say that a person will check the labels, the list of pages or the changes that are held back, since no such check is planned. They say instead that no person has checked them.
+- The site and the documents say that the daily check runs once a day. They used to say that it runs in the morning, but GitHub starts it between late morning and early afternoon.
 
 ### Added
 
@@ -41,7 +50,8 @@ The first public release.
 - Downloads of the changes as CSV and JSON and of a list of the recorded wordings as CSV, with the label sample.
 - GitHub issues that open when the capture or the build fails, or when many pages cannot be read, and close after the next good run.
 
-[Unreleased]: https://github.com/pablobernabeu/what-it-said/compare/v0.2.1...HEAD
-[0.2.1]: https://github.com/pablobernabeu/what-it-said/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/pablobernabeu/what-it-said/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/pablobernabeu/what-it-said/releases/tag/v0.1.0
+[Unreleased]: https://github.com/pablobernabeu/uk-guidance-changes/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/pablobernabeu/uk-guidance-changes/compare/v0.2.1...v0.3.0
+[0.2.1]: https://github.com/pablobernabeu/uk-guidance-changes/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/pablobernabeu/uk-guidance-changes/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/pablobernabeu/uk-guidance-changes/releases/tag/v0.1.0

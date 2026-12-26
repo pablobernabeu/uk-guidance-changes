@@ -38,7 +38,7 @@ function provenance({ version }: VersionEntry, { lastConfirmed }: Wording, next:
 }
 
 const DOUBTS = {
-  held: 'The check that found this wording found changes on many pages at once. Nobody has looked at them yet, so this text may be faulty.',
+  held: 'The check that found this wording found changes on many pages at once. They have not been checked, so this text may be faulty.',
   discarded: 'This text differs from the one before because of a fault or a new template, and not because GOV.UK edited the page.',
 } as const;
 
@@ -50,7 +50,7 @@ const majorUpdate = ({ publicUpdatedAt, documentType }: StoredVersion): string =
 /** Lets anybody fetch the very bytes that the text was taken from. */
 function copies({ version: { warc = [] } }: VersionEntry): Html {
   if (warc.length === 0) return nothing;
-  return html`<details class="copies"><summary>How to fetch the archived copy</summary>
+  return html`<details class="copies"><summary>Command to fetch the archived copy</summary>
 ${warc.map(
     ({ time, path, crawl, file, offset, length }) => html`<p>gov.uk${path} as read on ${longDate(time)} at ${clock(time)}, from the crawl ${crawl}:
 <code>curl -r ${offset}-${offset + length - 1} ${crawlAddress(file)} | gunzip</code></p>\n`,
@@ -63,7 +63,7 @@ function citation(page: PageEntry, { version, address }: VersionEntry, { lastCon
   const unchanged = day(seen) === day(lastConfirmed) ? '' : ` and last seen unchanged on ${longDate(lastConfirmed)}`;
   const moment = `${longDate(seen)} at ${clock(seen)} UK time${unchanged}`;
   const origin = isArchived(version) ? `wording in a copy taken by ${SOURCE_NAMES[source]} on ${moment}` : `wording read from GOV.UK on ${moment}`;
-  return `GOV.UK, ‘${fullTitle({ ...page.state, title: version.title })}’, ${liveAddress(page.state.path)}, ${origin}. Kept by What It Said, ${absolute(address)}`;
+  return `GOV.UK, ‘${fullTitle({ ...page.state, title: version.title })}’, ${liveAddress(page.state.path)}, ${origin}. Kept by UK Guidance Changes, ${absolute(address)}`;
 }
 
 function neighbours(page: PageEntry, index: number, to: Link): Html {
@@ -101,7 +101,7 @@ export function versionPage(frame: Frame, page: PageEntry, index: number): strin
 <p class="as-of">${found} <time datetime="${version.seen}">${seen}</time></p>
 <div class="provenance">
 <p>${next ? 'This is an old wording. Do not rely on it for what applies now.' : 'This is the latest wording on record, and the live page may have changed since the last check.'} Read <a href="${liveAddress(page.state.path)}">the live page</a> or <a href="${archiveAddress(page.state.path)}">the official archive</a>.</p>
-<p>${provenance(entry, wordings[own]!, next)} ${majorUpdate(version)}${change ? html` <a href="${to(page.address)}#${changeAnchor(change.change.id)}">What had changed</a>.` : nothing}</p>
+<p>${provenance(entry, wordings[own]!, next)} ${majorUpdate(version)}${change ? html` See <a href="${to(page.address)}#${changeAnchor(change.change.id)}">the changes from the wording before</a>.` : nothing}</p>
 ${entry.doubt ? html`<p>${DOUBTS[entry.doubt]}</p>\n` : nothing}</div>
 ${copies(entry)}
 <div class="cite"><h2 id="cite">To cite this wording</h2>

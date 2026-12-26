@@ -4,8 +4,8 @@ import type { TopicId } from '../types.ts';
 import { clock, day } from './dates.ts';
 
 /** Where the site is published. Feeds and citations need full addresses. */
-export const SITE_URL = (process.env['SITE_URL'] ?? 'https://pablobernabeu.github.io/what-it-said/').replace(/\/*$/, '/');
-export const REPOSITORY = 'https://github.com/pablobernabeu/what-it-said';
+export const SITE_URL = (process.env['SITE_URL'] ?? 'https://pablobernabeu.github.io/uk-guidance-changes/').replace(/\/*$/, '/');
+export const REPOSITORY = 'https://github.com/pablobernabeu/uk-guidance-changes';
 
 export const absolute = (address: string): string => new URL(address, SITE_URL).href;
 

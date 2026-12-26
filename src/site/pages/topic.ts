@@ -23,7 +23,7 @@ export function topicPage(frame: Frame, record: SiteRecord, topic: Topic): strin
     title: topic.name,
     description: `Recorded wording changes on ${pages.length} GOV.UK pages about ${topic.name.toLowerCase()}, with the text before and after.`,
     section: 'pages',
-    feed: { address: `${address}feed.xml`, title: `What It Said: ${topic.name}` },
+    feed: { address: `${address}feed.xml`, title: `UK Guidance Changes: ${topic.name}` },
     quotes: true,
   };
   const to = linker(meta);

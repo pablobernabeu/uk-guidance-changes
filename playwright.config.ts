@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 const PORT = 4180;
-const address = `http://127.0.0.1:${PORT}/what-it-said/`;
+const address = `http://127.0.0.1:${PORT}/uk-guidance-changes/`;
 
 /** The tests read the site in `dist/`, so `npm run build` comes first. */
 export default defineConfig({

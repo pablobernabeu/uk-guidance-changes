@@ -1,7 +1,7 @@
 # StillSays engine
 
 A copy of `src/engine` from StillSays, the sister project that compares a
-document with its translation or rewrite. What It Said uses one function of it,
+document with its translation or rewrite. UK Guidance Changes uses one function of it,
 `extractFacts`, to find amounts, dates, obligation words, conditions and
 negations in a passage.
 

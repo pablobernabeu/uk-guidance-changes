@@ -3,7 +3,7 @@
  * after passing errors and carry a user agent that names no person.
  */
 
-export const USER_AGENT = 'what-it-said/0.1 (public record of GOV.UK wording)';
+export const USER_AGENT = 'uk-guidance-changes/0.3 (public record of GOV.UK wording)';
 
 const CONTENT_API = 'https://www.gov.uk/api/content';
 const SITE = 'https://www.gov.uk';

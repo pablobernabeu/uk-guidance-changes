@@ -14,7 +14,7 @@ import { readXml } from './xml.ts';
 import type { Element } from './xml.ts';
 
 const store = exampleStore();
-const work = mkdtempSync(join(tmpdir(), 'what-it-said-site-'));
+const work = mkdtempSync(join(tmpdir(), 'uk-guidance-changes-site-'));
 const dir = join(work, 'dist');
 const read = (address: string): string => readFileSync(join(dir, address === '' || address.endsWith('/') ? `${address}index.html` : address), 'utf8');
 const files = (): string[] => readdirSync(dir, { recursive: true, encoding: 'utf8' }).map((name) => name.replaceAll('\\', '/'));
@@ -59,7 +59,7 @@ test('every page carries the security policy, the disclaimer and the licence, an
 
 test('the scripts of the site keep nothing beyond the tab', () => {
   const scripts = ['assets/theme.js', 'assets/site.js'].map(read).join('\n');
-  assert.match(scripts, /sessionStorage\.setItem\("what-it-said-theme"/);
+  assert.match(scripts, /sessionStorage\.setItem\("uk-guidance-changes-theme"/);
   // Clearing the key that version 0.2.0 kept is the only use of local storage left.
   assert.deepEqual(scripts.match(/localStorage\.\w+/g), ['localStorage.removeItem']);
   assert.doesNotMatch(scripts, /indexedDB|\bcaches\b|serviceWorker|document\.cookie|cookieStore/);
@@ -198,7 +198,7 @@ test('a page that swings between two wordings is one entry in the lists, and say
 });
 
 test('changes that wait for a person are announced and shown nowhere', () => {
-  assert.match(text(''), /The check of 12 December 2026 found changes on one page at once\. They are held back until a person has looked at them\./);
+  assert.match(text(''), /The check of 12 December 2026 found changes on one page at once\. They are held back until they have been checked\./);
   for (const name of files().filter((file) => !file.includes('/on/') && /\.(?:html|xml|json|csv)$/.test(file))) assert.doesNotMatch(read(name), /Template fault/, name);
   assert.match(text('page/guidance/paying-the-wage/overview/'), /Waiting to be checked/);
   assert.match(text('page/guidance/paying-the-wage/overview/on/2026-12-12/'), /this text may be faulty/);
@@ -212,10 +212,10 @@ test('a section of a manual is listed with the name of the manual', () => {
 test('a citation names whoever made the copy', () => {
   const archived = text('page/example-benefit/on/2026-03-10/');
   assert.match(archived, /as copied by Common Crawl on 10 March 2026/);
-  assert.match(archived, /GOV\.UK, ‘Example Benefit’, https:\/\/www\.gov\.uk\/example-benefit, wording in a copy taken by Common Crawl on 10 March 2026 at 19:15 UK time\. Kept by What It Said, /);
+  assert.match(archived, /GOV\.UK, ‘Example Benefit’, https:\/\/www\.gov\.uk\/example-benefit, wording in a copy taken by Common Crawl on 10 March 2026 at 19:15 UK time\. Kept by UK Guidance Changes, /);
   const daily = text('page/example-benefit/on/2026-12-08/');
   assert.match(daily, /as read from GOV\.UK on 8 December 2026/);
-  assert.match(daily, /wording read from GOV\.UK on 8 December 2026 at 05:17 UK time and last seen unchanged on 9 December 2026\. Kept by What It Said, /);
+  assert.match(daily, /wording read from GOV\.UK on 8 December 2026 at 05:17 UK time and last seen unchanged on 9 December 2026\. Kept by UK Guidance Changes, /);
 });
 
 test('the layer of the record has its own licence beside that of GOV.UK', () => {
@@ -226,7 +226,7 @@ test('the layer of the record has its own licence beside that of GOV.UK', () => 
 test('the about page says how to have a mistake corrected, in public and in private', () => {
   const page = read('about/');
   assert.match(page, /<h2 id="corrections">Corrections and removals<\/h2>/);
-  assert.match(page, /github\.com\/pablobernabeu\/what-it-said\/issues/);
+  assert.match(page, /github\.com\/pablobernabeu\/uk-guidance-changes\/issues/);
   assert.match(page, /<a href="https:\/\/pablobernabeu\.github\.io">pablobernabeu\.github\.io<\/a>/);
   assert.match(page, /within two working weeks/);
 });
@@ -234,7 +234,7 @@ test('the about page says how to have a mistake corrected, in public and in priv
 test('the about page cites the record as CITATION.cff and the README do', () => {
   const cff = readFileSync(join(PROJECT_DIR, 'CITATION.cff'), 'utf8');
   const version = /^version: "([^"]+)"/m.exec(cff)![1]!;
-  const sentence = `Bernabeu, P. (${/^date-released: "(\d{4})/m.exec(cff)![1]}). <i>What It Said</i> (Version ${version}) [Computer software]. ${SITE_URL}`;
+  const sentence = `Bernabeu, P. (${/^date-released: "(\d{4})/m.exec(cff)![1]}). <i>UK Guidance Changes</i> (Version ${version}) [Computer software]. ${SITE_URL}`;
   assert.ok(read('about/').includes(sentence), sentence);
   assert.ok(readFileSync(join(PROJECT_DIR, 'README.md'), 'utf8').includes(`(Version ${version}) [Computer software]`));
 });
@@ -249,7 +249,7 @@ test('package.json, its lock file and the changelog give the version and date of
 });
 
 test('a shared link has a title with the name of the project and a picture', () => {
-  assert.match(read(''), /<meta property="og:title" content="What It Said: a dated record/);
+  assert.match(read(''), /<meta property="og:title" content="UK Guidance Changes: a dated record/);
   const [, image] = /<meta property="og:image" content="([^"]+)"/.exec(read(''))!;
   const picture = readFileSync(join(dir, image!.slice(SITE_URL.length)));
   assert.deepEqual([picture.readUInt32BE(16), picture.readUInt32BE(20)], [1200, 630]);

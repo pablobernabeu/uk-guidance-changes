@@ -89,7 +89,7 @@ const state = (path = PATH, documentType = 'answer'): PageState => ({
 });
 
 test('only complete copies from before the daily record are candidates', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'what-it-said-'));
+  const dir = mkdtempSync(join(tmpdir(), 'uk-guidance-changes-'));
   const store = new Store(dir);
   store.writeVersion(daily());
   const copies = [
@@ -102,7 +102,7 @@ test('only complete copies from before the daily record are candidates', () => {
 });
 
 test('a copy from the day of the first daily reading is no candidate, so that no wording address moves', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'what-it-said-'));
+  const dir = mkdtempSync(join(tmpdir(), 'uk-guidance-changes-'));
   const store = new Store(dir);
   store.writeVersion(daily());
   const copies = [copyOf('2026-12-16T01:00:00Z'), copyOf('2026-12-15T23:59:00Z')];
@@ -120,7 +120,7 @@ test('marked pages are chosen before pages with more copies', () => {
 
 /** A source whose files hold the given texts, one copy a day from 1 March 2026. */
 function simulatedSource(texts: string[], status = 206) {
-  const dir = mkdtempSync(join(tmpdir(), 'what-it-said-'));
+  const dir = mkdtempSync(join(tmpdir(), 'uk-guidance-changes-'));
   const dayOf = (index: number): string => new Date(Date.UTC(2026, 2, index + 1)).toISOString().replace('.000Z', 'Z');
   const copies = texts.map((_, index) => copyOf(dayOf(index)));
   const asked: number[] = [];

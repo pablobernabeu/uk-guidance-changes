@@ -29,7 +29,7 @@ test('labels of the rules are compared with those of the reader', () => {
 });
 
 test('a sample that does not say who read it is not used', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'what-it-said-sample-'));
+  const dir = mkdtempSync(join(tmpdir(), 'uk-guidance-changes-sample-'));
   const file = join(dir, 'sample.json');
   writeFileSync(file, JSON.stringify({ drawn: '2026-12-16', population: 1, passages: [] }));
   assert.equal(readSample(file), undefined);

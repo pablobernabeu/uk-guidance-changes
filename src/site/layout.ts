@@ -57,7 +57,7 @@ const SOCIAL_IMAGE = {
   address: 'assets/social.png',
   width: 1200,
   height: 630,
-  alt: 'What It Said. Under the question ‘What did the guidance say on the day?’ stands an entry of the record, with the old figure struck out and the new one underlined.',
+  alt: 'UK Guidance Changes. Under the heading ‘Changes in the wording of GOV.UK guidance’ stands an entry of the record, with the old figure struck out and the new one underlined.',
 };
 
 export type Link = (address: string) => string;
@@ -68,7 +68,7 @@ export const linker = (meta: Pick<PageMeta, 'address' | 'anyDepth'>): Link =>
 
 export function renderPage(frame: Frame, meta: PageMeta, main: Html): string {
   const to = linker(meta);
-  const name = meta.address === '' ? `What It Said: ${meta.title}` : `${meta.title} | What It Said`;
+  const name = meta.address === '' ? `UK Guidance Changes: ${meta.title}` : `${meta.title} | UK Guidance Changes`;
   const navigation = SECTIONS.map(
     ([id, label, address]) => html`<li><a href="${to(address)}"${meta.section === id ? html` aria-current="${meta.address === address ? 'page' : 'true'}"` : nothing}>${label}</a></li>`,
   );
@@ -84,7 +84,7 @@ ${meta.hideFromSearch ? html`<meta name="robots" content="noindex">\n` : nothing
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="${meta.address === '' ? name : meta.title}">
 <meta property="og:description" content="${meta.description}">
-<meta property="og:site_name" content="What It Said">
+<meta property="og:site_name" content="UK Guidance Changes">
 <meta property="og:type" content="website">
 <meta property="og:image" content="${absolute(SOCIAL_IMAGE.address)}">
 <meta property="og:image:width" content="${SOCIAL_IMAGE.width}">
@@ -99,7 +99,7 @@ ${meta.feed ? html`<link rel="alternate" type="application/atom+xml" href="${to(
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <header class="masthead">
-<p class="wordmark"><a href="${to('')}">What It Said</a></p>
+<p class="wordmark"><a href="${to('')}">UK Guidance Changes</a></p>
 <p class="standing">Unofficial and independent. Not a government website.</p>
 <nav aria-label="Main"><ul>${navigation}</ul></nav>
 <button type="button" class="theme-switch" hidden></button>
@@ -109,7 +109,7 @@ ${meta.feed ? html`<link rel="alternate" type="application/atom+xml" href="${to(
 ${main}
 </main>
 <footer>
-${meta.quotes ? html`<p>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Dates, labels and summaries by Pablo Bernabeu, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>\n` : nothing}<p>What It Said is a record and not certified evidence. It is not connected with GOV.UK or any public body. Last successful check: <time datetime="${frame.lastCheck}">${longDate(frame.lastCheck)}</time>.</p>
+${meta.quotes ? html`<p>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Dates, labels and summaries by Pablo Bernabeu, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>\n` : nothing}<p>UK Guidance Changes is a record and not certified evidence. It is not connected with GOV.UK or any public body. Last successful check: <time datetime="${frame.lastCheck}">${longDate(frame.lastCheck)}</time>.</p>
 <p>Developed by <a href="https://pablobernabeu.github.io">Pablo Bernabeu</a>. <a href="${REPOSITORY}">Source and data on GitHub</a>.</p>
 </footer>
 </body>
