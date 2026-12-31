@@ -1,5 +1,26 @@
 [
   {
+    "id": "/tax-foreign-income@2026-12-31T13:19:29Z",
+    "path": "/tax-foreign-income",
+    "title": "Tax on foreign income",
+    "topic": "tax",
+    "kind": "wording",
+    "source": "govuk-content-api",
+    "after": "2026-12-30T13:00:03Z",
+    "before": "2026-12-31T13:19:29Z",
+    "publicDateMoved": "no",
+    "publicDateBefore": "2014-12-08T16:14:39Z",
+    "publicDateAfter": "2014-12-08T16:14:39Z",
+    "labels": ["obligation","link"],
+    "important": true,
+    "blocks": [
+      {"op":"changed","context":["Reporting your foreign income","Register for Self Assessment"],"before":{"kind":"paragraph","text":"If you do not usually send a tax return, you need to tell HM Revenue and Customs (HMRC) by 5 October following the tax year you had the income. You can tell HMRC by registering for Self Assessment."},"after":{"kind":"paragraph","text":"If you have tax on foreign income to report, but do not usually send a tax return, you need to register for Self Assessment. You need to do this by 5 October following the tax year when you had UK tax to pay on foreign income."},"diff":[{"op":"same","text":"If you "},{"op":"added","text":"have tax on foreign income to report, but "},{"op":"same","text":"do not usually send a tax return, you need to "},{"op":"removed","text":"tell HM Revenue and Customs (HMRC) "},{"op":"added","text":"register for Self Assessment. You need to do this "},{"op":"same","text":"by 5 October following the tax year "},{"op":"added","text":"when "},{"op":"same","text":"you had "},{"op":"removed","text":"the income. You can tell HMRC by registering for Self Assessment"},{"op":"added","text":"UK tax to pay on foreign income"},{"op":"same","text":"."}],"labels":["obligation"]},
+      {"op":"changed","context":["Reporting your foreign income","Register for Self Assessment"],"before":{"kind":"paragraph","text":"You’ll get a letter telling you what to do next after you’ve registered.","links":[{"text":"what to do next","href":"/register-for-self-assessment/not-self-employed"}]},"after":{"kind":"paragraph","text":"You’ll get a letter telling you what to do next after you’ve registered."},"diff":[{"op":"same","text":"You’ll get a letter telling you what to do next after you’ve registered."}],"labels":["link"]}
+    ],
+    "fromHash": "16613e1195dc97f777c07f4faefd27debf00f1b1a628ad46cf45eea2ffc35cfb",
+    "toHash": "9d3210e73ff96b5a608c11fc662297d61bcaa8e0d12f9ae46a82fd56beb72b4b"
+  },
+  {
     "id": "/tax-foreign-income@2026-12-22T12:52:03Z",
     "path": "/tax-foreign-income",
     "title": "Tax on foreign income",

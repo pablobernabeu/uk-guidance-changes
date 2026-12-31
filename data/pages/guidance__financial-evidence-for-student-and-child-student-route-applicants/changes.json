@@ -1,0 +1,24 @@
+[
+  {
+    "id": "/guidance/financial-evidence-for-student-and-child-student-route-applicants@2026-12-31T13:18:47Z",
+    "path": "/guidance/financial-evidence-for-student-and-child-student-route-applicants",
+    "title": "Financial evidence for Student and Child Student visa applicants",
+    "topic": "visas",
+    "kind": "wording",
+    "source": "govuk-content-api",
+    "after": "2026-12-30T12:59:25Z",
+    "before": "2026-12-31T13:18:47Z",
+    "publicDateMoved": "yes",
+    "publicDateBefore": "2025-12-31T16:47:19Z",
+    "publicDateAfter": "2026-12-30T14:05:04Z",
+    "changeNote": "Updated the living costs in 'How much money you need - Student visa' section.",
+    "labels": ["amount"],
+    "important": true,
+    "blocks": [
+      {"op":"changed","context":["Living costs"],"lead":"For all other courses, you need:","before":{"kind":"list-item","text":"£1,171 for each month of your course (up to a maximum of 9 months), if you’re studying outside London"},"after":{"kind":"list-item","text":"£1,203 for each month of your course (up to a maximum of 9 months), if you’re studying outside London"},"diff":[{"op":"removed","text":"£1,171"},{"op":"added","text":"£1,203"},{"op":"same","text":" for each month of your course (up to a maximum of 9 months), if you’re studying outside London"}],"labels":["amount"]},
+      {"op":"changed","context":["Living costs"],"lead":"For all other courses, you need:","before":{"kind":"list-item","text":"£1,529 for each month of your course (up to a maximum of 9 months), if you’re studying in London"},"after":{"kind":"list-item","text":"£1,570 for each month of your course (up to a maximum of 9 months), if you’re studying in London"},"diff":[{"op":"removed","text":"£1,529"},{"op":"added","text":"£1,570"},{"op":"same","text":" for each month of your course (up to a maximum of 9 months), if you’re studying in London"}],"labels":["amount"]}
+    ],
+    "fromHash": "85ca6c2e82311b4be40213c33ec9feb8885554e567ec20af8b93e9dbdeae7d13",
+    "toHash": "79ac461ba70341ec77d4569df2eee8d2b530ce667da7147ca7f6843d73650819"
+  }
+]
