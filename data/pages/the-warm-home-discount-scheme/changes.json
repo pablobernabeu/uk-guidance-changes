@@ -1,5 +1,25 @@
 [
   {
+    "id": "/the-warm-home-discount-scheme@2027-01-01T13:49:48Z",
+    "path": "/the-warm-home-discount-scheme",
+    "title": "Warm Home Discount Scheme",
+    "topic": "benefits",
+    "kind": "wording",
+    "source": "govuk-content-api",
+    "after": "2026-12-31T13:18:09Z",
+    "before": "2027-01-01T13:49:48Z",
+    "publicDateMoved": "no",
+    "publicDateBefore": "2024-10-14T07:45:44Z",
+    "publicDateAfter": "2024-10-14T07:45:44Z",
+    "labels": ["link","wording"],
+    "important": false,
+    "blocks": [
+      {"op":"changed","context":["Overview"],"before":{"kind":"callout","text":"This guide is also available in Welsh (Cymraeg) and in an easy read format.","links":[{"text":"in Welsh (Cymraeg)","href":"/cynllun-gostyngiad-cartrefi-cynnes"},{"text":"easy read format","href":"https://www.mencap.org.uk/easyread/all-about-warm-home-discount"}]},"after":{"kind":"callout","text":"This guide is also available in Welsh (Cymraeg), British Sign Language (BSL) and easy read format.","links":[{"text":"in Welsh (Cymraeg)","href":"/cynllun-gostyngiad-cartrefi-cynnes"},{"text":"British Sign Language (BSL)","href":"https://www.youtube.com/watch?v=ZY5Jo-tJUWI"},{"text":"easy read format","href":"https://www.mencap.org.uk/easyread/all-about-warm-home-discount"}]},"diff":[{"op":"same","text":"This guide is also available in Welsh (Cymraeg)"},{"op":"removed","text":" and in an"},{"op":"added","text":", British Sign Language (BSL) and"},{"op":"same","text":" easy read format."}],"labels":["link","wording"]}
+    ],
+    "fromHash": "a18c3a06eb6b68be687f070fbebc8eb001405d4c6da0eead0997b630c047cc78",
+    "toHash": "01069d94992172039975511b62f6a485d4f502da1bda4f2e99e83811bf633560"
+  },
+  {
     "id": "/the-warm-home-discount-scheme@2026-11-07T02:02:19Z",
     "path": "/the-warm-home-discount-scheme",
     "title": "Warm Home Discount Scheme",

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "/change-name-deed-poll@2027-01-01T13:51:39Z",
+    "path": "/change-name-deed-poll",
+    "title": "Change your name by deed poll",
+    "topic": "courts-debt-records",
+    "kind": "wording",
+    "source": "govuk-content-api",
+    "after": "2026-12-31T13:20:27Z",
+    "before": "2027-01-01T13:51:39Z",
+    "publicDateMoved": "no",
+    "publicDateBefore": "2025-01-01T00:01:06Z",
+    "publicDateAfter": "2025-01-01T00:01:06Z",
+    "labels": ["amount"],
+    "important": true,
+    "blocks": [
+      {"op":"changed","context":["How to change your name","Choose a deed poll"],"before":{"kind":"paragraph","text":"An enrolled deed poll costs £53.05."},"after":{"kind":"paragraph","text":"An enrolled deed poll costs £54.81."},"diff":[{"op":"same","text":"An enrolled deed poll costs "},{"op":"removed","text":"£53.05"},{"op":"added","text":"£54.81"},{"op":"same","text":"."}],"labels":["amount"]},
+      {"op":"changed","context":["Enrol a deed poll with the courts"],"before":{"kind":"paragraph","text":"You can enrol a deed poll online or by post. It costs £53.05."},"after":{"kind":"paragraph","text":"You can enrol a deed poll online or by post. It costs £54.81."},"diff":[{"op":"same","text":"You can enrol a deed poll online or by post. It costs "},{"op":"removed","text":"£53.05"},{"op":"added","text":"£54.81"},{"op":"same","text":"."}],"labels":["amount"]},
+      {"op":"changed","context":["Change a child’s name","Enrol a deed poll"],"before":{"kind":"paragraph","text":"You can enrol a deed poll online or by post. It costs £53.05."},"after":{"kind":"paragraph","text":"You can enrol a deed poll online or by post. It costs £54.81."},"diff":[{"op":"same","text":"You can enrol a deed poll online or by post. It costs "},{"op":"removed","text":"£53.05"},{"op":"added","text":"£54.81"},{"op":"same","text":"."}],"labels":["amount"]}
+    ],
+    "fromHash": "25f6764f70dd040857f6eeadf9c46c3cad772ab7c8971569b1bd73c0047d65fd",
+    "toHash": "ed921a25fc310746e44ce9d5e6df3101c725f05d77202bb82a19fef9481820ab"
+  }
+]

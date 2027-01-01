@@ -1,5 +1,25 @@
 [
   {
+    "id": "/support-for-mortgage-interest@2027-01-01T13:49:44Z",
+    "path": "/support-for-mortgage-interest",
+    "title": "Support for Mortgage Interest (SMI)",
+    "topic": "benefits",
+    "kind": "wording",
+    "source": "govuk-content-api",
+    "after": "2026-12-31T13:18:04Z",
+    "before": "2027-01-01T13:49:44Z",
+    "publicDateMoved": "no",
+    "publicDateBefore": "2024-11-22T08:58:16Z",
+    "publicDateAfter": "2024-11-22T08:58:16Z",
+    "labels": ["amount"],
+    "important": true,
+    "blocks": [
+      {"op":"changed","context":["Repaying your loan"],"before":{"kind":"paragraph","text":"The interest you pay can go up or down, but the rate will not change more than twice a year. The current rate is 4.5%. You’ll be told if this is going to change."},"after":{"kind":"paragraph","text":"The interest you pay can go up or down, but the rate will not change more than twice a year. The current rate is 5.1%. You’ll be told if this is going to change."},"diff":[{"op":"same","text":"The interest you pay can go up or down, but the rate will not change more than twice a year. The current rate is "},{"op":"removed","text":"4.5%"},{"op":"added","text":"5.1%"},{"op":"same","text":". You’ll be told if this is going to change."}],"labels":["amount"]}
+    ],
+    "fromHash": "7d14000d79310c843b62a066de247a0b09af07c42671bd73494e33641fe05327",
+    "toHash": "39713372574add04424a5ce261f0a5b14d75104179d71de7ddc7ec127777dadd"
+  },
+  {
     "id": "/support-for-mortgage-interest@2026-12-16T16:48:13Z",
     "path": "/support-for-mortgage-interest",
     "title": "Support for Mortgage Interest (SMI)",
